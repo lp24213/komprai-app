@@ -1,0 +1,62 @@
+name = "backend-komprai"
+main = "workers/api.js"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "backend-komprai"
+vars = { ENVIRONMENT = "production", FRONTEND_URL = "https://komprai.app.br" }
+
+# D1 Database
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "komprai-db"
+database_id = "adef4287-7312-42be-a8e5-bd7b696f6d8e"
+
+# Workers AI
+[env.production.ai]
+binding = "AI"
+
+# Durable Objects for Chat (comentado temporariamente)
+# [[env.production.durable_objects.bindings]]
+# name = "CHAT_ROOM"
+# class_name = "ChatRoom"
+# script_name = "backend-komprai"
+
+# Routes for custom domain - Production
+# Backend será acessado via komprai.app.br/api/* através do middleware do Pages
+[[env.production.routes]]
+pattern = "komprai.app.br/api/*"
+zone_name = "komprai.app.br"
+
+[env.development]
+name = "backend-komprai-dev"
+vars = { ENVIRONMENT = "development", FRONTEND_URL = "https://komprai.app.br" }
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "komprai-db"
+database_id = "adef4287-7312-42be-a8e5-bd7b696f6d8e"
+
+# R2 Bucket for uploads (habilitar depois no Dashboard)
+# [[r2_buckets]]
+# binding = "UPLOADS"
+# bucket_name = "komprai-uploads"
+
+# Workers AI
+[ai]
+binding = "AI"
+
+# Durable Objects for Chat (comentado temporariamente)
+# [[durable_objects.bindings]]
+# name = "CHAT_ROOM"
+# class_name = "ChatRoom"
+# script_name = "backend-komprai"
+
+# Environment Variables (will be set as secrets)
+[vars]
+ENVIRONMENT = "production"
+FRONTEND_URL = "https://komprai.app.br"
+
+# Routes removed - will be configured via Dashboard
+

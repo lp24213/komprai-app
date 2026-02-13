@@ -1,0 +1,20 @@
+{
+  "appId": "br.app.komprai",
+  "appName": "KOMPRAI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "url": "https://komprai.app.br",
+    "cleartext": false
+  },
+  "android": {
+    "buildOptions": {
+      "keystorePath": "./android/app/komprai-release.keystore",
+      "keystoreAlias": "komprai",
+      "keystorePassword": "komprai2024",
+      "keystoreType": "PKCS12"
+    }
+  }
+}
+
+

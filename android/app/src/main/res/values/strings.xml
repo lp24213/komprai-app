@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KOMPRAI</string>
+    <string name="title_activity_main">KOMPRAI</string>
+    <string name="package_name">br.app.komprai</string>
+    <string name="custom_url_scheme">br.app.komprai</string>
+</resources>

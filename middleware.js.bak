@@ -1,0 +1,96 @@
+// Middleware desabilitado para export estático
+// import { NextResponse } from "next/server"
+
+// Lista de rotas públicas que não precisam de autenticação
+const publicRoutes = [
+  "/",
+  "/login",
+  "/cadastro",
+  "/categorias",
+  "/lojas",
+  "/produto",
+  "/sobre",
+  "/contato",
+  "/esqueci-senha",
+  "/termos",
+  "/privacidade",
+]
+
+// Rotas que requerem autenticação de cliente
+const customerRoutes = [
+  "/perfil",
+  "/enderecos",
+  "/pedidos",
+  "/favoritos",
+  "/carrinho",
+  "/checkout",
+  "/historico",
+]
+
+// Rotas que requerem autenticação de vendedor
+const vendorRoutes = [
+  "/vendedor",
+  "/vendedor/dashboard",
+  "/vendedor/produtos",
+  "/vendedor/pedidos",
+  "/vendedor/estatisticas",
+  "/vendedor/configuracoes",
+]
+
+// Rotas que requerem autenticação de admin
+const adminRoutes = [
+  "/admin",
+  "/admin/dashboard",
+  "/admin/vendedores",
+  "/admin/pedidos",
+  "/admin/financeiro",
+  "/admin/relatorios",
+  "/admin/configuracoes",
+]
+
+export function middleware(request) {
+  const { pathname } = request.nextUrl
+  const token = request.cookies.get("accessToken")?.value || 
+                request.headers.get("authorization")?.replace("Bearer ", "")
+
+  // Verificar se é rota pública
+  const isPublicRoute = publicRoutes.some(route => 
+    pathname === route || pathname.startsWith(route + "/")
+  )
+
+  // Verificar rotas protegidas
+  const isCustomerRoute = customerRoutes.some(route => pathname.startsWith(route))
+  const isVendorRoute = vendorRoutes.some(route => pathname.startsWith(route))
+  const isAdminRoute = adminRoutes.some(route => pathname.startsWith(route))
+
+  // Se for rota pública, permitir acesso
+  if (isPublicRoute && !isCustomerRoute && !isVendorRoute && !isAdminRoute) {
+    return NextResponse.next()
+  }
+
+  // Se for rota protegida sem token, redirecionar para login
+  if ((isCustomerRoute || isVendorRoute || isAdminRoute) && !token) {
+    const loginUrl = new URL("/login", request.url)
+    loginUrl.searchParams.set("redirect", pathname)
+    return NextResponse.redirect(loginUrl)
+  }
+
+  // Se tem token, verificar no servidor (será feito na página)
+  // Por enquanto, deixar passar e a página verificará
+  return NextResponse.next()
+}
+
+export const config = {
+  matcher: [
+    /*
+     * Match all request paths except for the ones starting with:
+     * - api (API routes)
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     * - public folder
+     */
+    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+  ],
+}
+

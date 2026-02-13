@@ -1,0 +1,21 @@
+# FORÇAR HTTPS
+http://komprai.app.br/*  https://komprai.app.br/:splat  301
+http://www.komprai.app.br/*  https://www.komprai.app.br/:splat  301
+
+# Arquivos estáticos do Next.js
+/_next/static/* /_next/static/:splat 200
+/_next/* /_next/:splat 200
+
+# Arquivos públicos
+/icons/* /icons/:splat 200
+/*.js /:splat 200
+/*.css /:splat 200
+/*.json /:splat 200
+/*.webp /:splat 200
+/*.png /:splat 200
+/*.jpg /:splat 200
+/*.svg /:splat 200
+/*.ico /:splat 200
+
+# SPA fallback
+/* /index.html 200

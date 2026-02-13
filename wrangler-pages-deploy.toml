@@ -1,0 +1,3 @@
+# Só para deploy do frontend no Pages. NÃO usar para o Worker (backend).
+name = "komprai"
+pages_build_output_dir = ".vercel/output/static"
